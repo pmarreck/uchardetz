@@ -15,7 +15,7 @@ The page runs the library’s C API through a WASI reactor. [controls.mjs](../we
 
 ## Publish
 
-Deploy the contents of the Pages output to the root of the dedicated `gh-pages` branch, including `.nojekyll`, `index.html`, `README.html`, `icon.png` and `card.png`. Keep the branch history and any domain settings. The generated files stay off the default branch.
+Keep the tested source and flake checks on the dedicated `gh-pages` branch. Deploy the contents of the Pages output to its `docs/` directory, including `.nojekyll`, `index.html`, `README.html`, `icon.png` and `card.png`. Compare the staged files with the Nix output before pushing. Keep the branch history and any domain settings. The generated files stay off the default branch.
 
 After deployment, compare the served file to the build, then run the browser check against the site.
 

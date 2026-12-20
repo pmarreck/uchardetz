@@ -65,6 +65,10 @@
 
         packages.pages = import ./web { inherit pkgs zig source; native = mkUchardet {}; };
 
+        # These checks run the native tests and compare every demo prefix with the CLI.
+        checks.native = self.packages.${system}.default;
+        checks.pages = self.packages.${system}.pages;
+
         devShells.default = pkgs.mkShell {
           nativeBuildInputs = [ zig ];
         };
