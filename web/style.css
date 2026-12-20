@@ -1,0 +1,94 @@
+:root {
+  --ink:#102c3b; --muted:#455e69; --paper:#f7f5ee; --line:#becbc8;
+  --blue:#193549; --teal:#006960; --orange:#c6491c;
+  --mono:"Berkeley Mono",ui-monospace,"DejaVu Sans Mono",monospace;
+}
+* { box-sizing:border-box }
+body { margin:auto; max-width:1230px; padding:0 5vw; background:var(--paper); color:var(--ink); font:17px/1.55 system-ui,sans-serif }
+a { color:inherit; text-underline-offset:4px }
+a:hover,summary:hover { color:var(--teal) }
+:focus-visible { outline:3px solid #e18c00; outline-offset:4px }
+header,footer,.row,nav,.brand { display:flex; align-items:center; justify-content:space-between; gap:12px }
+header,footer { padding:20px 0; font:14px var(--mono); border-bottom:1px solid var(--line) }
+footer { border-top:1px solid var(--line); border-bottom:none; margin-top:40px }
+nav { gap:clamp(12px,3vw,32px) }
+header a { text-decoration:none }
+.brand { font-weight:bold; font-size:17px; gap:9px }
+.intro,#demo { display:grid; grid-template-columns:minmax(0,1.32fr) minmax(0,1fr) }
+.intro { align-items:center; gap:5%; padding:38px 0 32px }
+h1,h2 { line-height:1.1; margin:0; letter-spacing:-.045em }
+h1 { font-size:clamp(56px,7.5vw,94px); letter-spacing:-.045em; line-height:1; margin-bottom:15px }
+h1 span { color:var(--orange) }
+h2 { font-size:clamp(25px,2.4vw,31px) }
+p { margin:12px 0 0 }
+code,pre,button,.label,#position,#state,output,td { font-family:var(--mono) }
+code { font-size:.92em }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:14px }
+.example { background:#ebece4; border-left:4px solid var(--orange); padding:19px 22px; min-width:0 }
+.example pre { font-size:clamp(12px,1.1vw,15px); margin:10px 0 0 }
+.label,caption { font:700 12px/1.5 var(--mono); text-transform:uppercase; letter-spacing:.09em }
+#demo { border-radius:18px; overflow:hidden; box-shadow:0 7px 23px #1530400b; background:white; border:1px solid var(--line) }
+.bench,.panel { padding:clamp(20px,2.7vw,34px); min-width:0 }
+button,summary,input { cursor:pointer }
+button { color:var(--ink); font-size:13px; border:1px solid var(--line); border-radius:7px; padding:9px; background:white; min-height:38px }
+button:disabled,input:disabled { cursor:default }
+button:hover:enabled { background:#e2f5ef }
+button[aria-pressed=true],button[aria-pressed=true]:hover { background:var(--teal); color:white; border-color:var(--teal) }
+#reset { white-space:nowrap; color:var(--teal); border:none; font-weight:bold }
+#presets { display:flex; gap:6px; flex-wrap:wrap; margin:16px 0 }
+#glyphs { display:flex; gap:5px; min-height:139px; align-items:center; justify-content:center;
+  background:radial-gradient(#cadbd9 1px,transparent 1px) center/14px 14px; margin:4px 0 18px; border-block:1px solid #e4ece8 }
+.glyph { text-align:center; flex:1; max-width:135px; background:white; border-radius:8px; border:1px solid #d5e0df; padding:5px 1px; font:600 clamp(30px,4.3vw,52px)/1.35 system-ui }
+.glyph small { font:14px var(--mono); color:var(--muted) }
+.hex { font: bold clamp(12px,1.25vw,16px)/2 var(--mono); display:flex; justify-content:center; gap:.4em; color:var(--teal) }
+.glyph.multi { background:#fff2e8; border-color:#f2c4a7 }
+.multi .hex { color:#a13810 }
+.cut { text-decoration:line-through; color:#6a747d; font-weight:400 }
+#position,label { font-size:14px; font-weight:bold }
+input { width:100%; accent-color:var(--teal); margin:6px 0 0; height:22px }
+#hint { color:var(--muted); font-size:15px }
+.panel,.build pre { background:var(--blue); color:white }
+.panel .label,.fine { color:#bfdae5 }
+#state { font-size:12px; color:#8af5df }
+output { display:block; font-size:clamp(30px,3.65vw,46px); overflow-wrap:anywhere; color:#a5ffde; margin:12px 0 18px }
+.terminal { border-block:1px solid #47657a; padding:16px 0 8px }
+#tty { position:relative; min-height:104px; overflow:hidden; margin-top:8px }
+#tty:focus-within { box-shadow:0 2px #ffc65c }
+#help { font-size:15px }
+#help code { color:#ffcf83 }
+.fine { font-size:14px }
+#samples,.build { padding-top:42px }
+#samples p,.build p { max-width:78ch }
+table { border-collapse:collapse; width:100%; text-align:left; font-size:15px; margin-top:22px }
+caption { text-align:left; color:var(--muted); margin-bottom:9px }
+td,th { border-bottom:1px solid var(--line); padding:10px 8px; overflow-wrap:anywhere }
+td:last-child { font-weight:bold; color:var(--teal) }
+.build pre { padding:18px; border-radius:10px }
+details { margin-top:28px }
+summary { font-weight:600 }
+details pre { max-height:22rem; overflow:auto }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+@media(max-width:900px){
+  .intro,#demo { grid-template-columns:minmax(0,1fr); gap:0 }
+  .intro { padding:24px 0 20px }
+  .example { margin-top:18px; padding:12px }
+  .example pre { margin-top:4px }
+  body { font-size:16px }
+  #glyphs { min-height:110px }
+}
+@media(max-width:550px){
+  body { padding:0 4vw }
+  header,footer { font-size:12px; padding:14px 0 }
+  .brand { font-size:14px; gap:5px }
+  .brand img { width:21px; height:21px }
+  .bench,.panel { padding:16px }
+  h2 { font-size:clamp(20px,6.4vw,25px) }
+  #presets { display:grid; grid-template-columns:repeat(3,1fr); margin:10px 0 }
+  button { font-size:12px; padding:6px 2px }
+  #glyphs { gap:3px }
+  .hex { gap:3px; font-size:11px }
+  .glyph small { font-size:11px }
+  table { font-size:12px }
+  th,td { padding:8px 3px }
+  #state,.label { font-size:11px }
+}

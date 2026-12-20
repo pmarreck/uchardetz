@@ -1,0 +1,8 @@
+[
+  {"name":"utf8","label":"UTF-8","text":"Café","groups":["43","61","66","C3 A9"],"hint":"The é takes two bytes in UTF-8. Try just the first three bytes, then add the last two."},
+  {"name":"latin","label":"Latin-1","text":"Café","groups":["43","61","66","E9"],"hint":"We used Latin-1. Several encodings, including ISO-8859-2 and Windows-1252, use E9 for é. The bytes alone cannot settle which one was used."},
+  {"name":"bom","label":"UTF-16LE","text":"Café","bom":"FF FE","groups":["43 00","61 00","66 00","E9 00"],"hint":"FF FE is the little-endian byte order mark. The CLI reports the UTF-16 family. The mark takes two bytes and adds no visible letter."},
+  {"name":"ascii","label":"ASCII","text":"Hello","groups":["48","65","6C","6C","6F"],"hint":"Every byte is below 80 hex. This word also has exactly the same bytes in UTF-8 and many older encodings."},
+  {"name":"tokyo","label":"Japanese","text":"東京","groups":["E6 9D B1","E4 BA AC"],"hint":"Each character in this UTF-8 sample takes three bytes. A cut after four bytes leaves only the first byte of 京."},
+  {"name":"music","label":"Emoji","text":"🎶","groups":["F0 9F 8E B6"],"hint":"This is valid UTF-8. A single four-byte character can still leave the detector without a confident guess. An unknown result says nothing about damage."}
+]

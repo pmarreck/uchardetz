@@ -63,6 +63,8 @@
         packages.aarch64-windows = mkUchardet crossTargets.aarch64-windows;
         packages.x86_64-windows  = mkUchardet crossTargets.x86_64-windows;
 
+        packages.pages = import ./web { inherit pkgs zig source; native = mkUchardet {}; };
+
         devShells.default = pkgs.mkShell {
           nativeBuildInputs = [ zig ];
         };

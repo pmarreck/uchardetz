@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@</title>
+<meta name="description" content="@@DESCRIPTION@@">
+<link rel="canonical" href="@@URL@@">
+<link rel="icon" href="data:image/png;base64,@@ICON@@">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="@@TITLE@@">
+<meta property="og:type" content="website">
+<meta property="og:url" content="@@URL@@">
+<meta property="og:description" content="@@DESCRIPTION@@">
+<meta property="og:image" content="@@CARD@@">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="@@ALT@@">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@@TITLE@@">
+<meta name="twitter:description" content="@@DESCRIPTION@@">
+<meta name="twitter:image" content="@@CARD@@">
+<meta name="twitter:image:alt" content="@@ALT@@">
+<script type="application/json" id="frontmatter">@@META@@</script>
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#top"><img width="28" height="28" src="data:image/png;base64,@@ICON@@" alt=""> uchardetz</a>
+  <nav><a href="#samples">Samples</a><a href="#build-and-run">Build</a><a href="@@REPO@@">GitHub ↗</a></nav>
+</header>
+<main id="top">
+  <section class="intro">
+    <div><h1>uchardet<span>z</span></h1>@@LEAD@@</div>
+    <div class="example"><div class="label">Native CLI</div>@@CONSOLE@@</div>
+  </section>
+  <section id="demo" aria-label="Encoding detector">
+    <div class="bench">
+      <div class="row"><h2>Inspect the bytes</h2><button type="button" id="reset" disabled>Reset ↺</button></div>
+      <div id="presets" role="group" aria-label="Sample files">@@PRESETS@@</div>
+      <div id="glyphs" aria-hidden="true">@@GLYPHS@@</div>
+      <p class="sr" id="description">@@FIRST@@</p>
+      <div class="row"><label for="count">Bytes to detect</label><span id="position">@@POSITION@@</span></div>
+      <input id="count" type="range" min="1" max="@@SIZE@@" value="@@SIZE@@" disabled>
+      <p id="hint">@@HINT@@</p>
+    </div>
+    <div class="panel">
+      <div class="row"><div class="label">Detector output</div><span id="state">Static example</span></div>
+      <output aria-live="polite" id="guess">@@GUESS@@</output>
+      <div class="terminal">
+        <div class="label">Ghostty · sample prompt</div>
+        <pre id="fallback">@@FIRST@@ → @@GUESS@@</pre>
+        <div id="tty" hidden></div>
+      </div>
+      <noscript>Enable JavaScript to try shorter samples. Full results appear below.</noscript>
+      <p id="help" hidden>At <code>file &gt;</code> enter a sample name below, optionally followed by a byte count. Try <code>latin</code> or <code>utf8 3</code>. Press Enter to detect.</p>
+      <p class="fine">The prompt selects in-memory samples. The detector and terminal run locally in WebAssembly. No shell, uploads or saved history.</p>
+    </div>
+  </section>
+  <section id="samples">
+    <h2>Same text, different bytes</h2>
+    @@NOTE@@
+    <table>
+      <caption>Full synthetic samples and native CLI results</caption>
+      <thead><tr><th>File</th><th>Text</th><th>Bytes in hex</th><th>Guess</th></tr></thead>
+      <tbody>@@ROWS@@</tbody>
+    </table>
+  </section>
+  <section class="build">@@BUILD@@</section>
+  <details id="licenses"><summary>Runtime, source and licenses</summary>
+    <p>The page embeds this fork’s <a href="@@REPO@@/tree/yolo/src">C++ detector</a>, compiled with Zig, and <a href="https://github.com/coder/ghostty-web">ghostty-web</a> 0.4.0. The table records native results, including guesses that differ from the source encoding. <a href="@@REPO@@/tree/yolo/web">Build the demo</a> from source.</p>
+    <pre>@@LICENSE@@</pre>
+  </details>
+</main>
+<footer><a href="@@REPO@@#readme">Read the project README ↗</a><a href="#top">Back to top ↑</a></footer>
+<script>@@GHOSTTY@@</script>
+<script type="module">
+@@DETECTOR@@
+@@CONTROLS@@
+@@APP@@
+</script>
+</body>
+</html>
