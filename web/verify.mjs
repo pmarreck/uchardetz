@@ -42,6 +42,52 @@ try{
  }
  const click = selector => js("document.querySelector(" + JSON.stringify(selector) + ").click()")
  const guess = () => js("document.querySelector('output').textContent")
+ // The green result shares the cursor color. Inspect only the prompt row
+ // (third of five) over a full on/off cycle of Ghostty's 530 ms timer.
+ const cursorFrames = () => js(`(async () => {
+   const canvas = document.querySelector('#tty canvas')
+   const ctx = canvas.getContext('2d')
+   const h = canvas.height / 5
+   const frames = []
+   const start = performance.now()
+   do {
+     await new Promise(requestAnimationFrame)
+     const data = ctx.getImageData(0, 2 * h, canvas.width, h).data
+     let pixels = 0
+     for (let i = 0; i < data.length; i += 4) {
+       if (data[i] === 165 && data[i+1] === 255 && data[i+2] === 222) ++pixels
+     }
+     const visible = pixels > 48
+     if (visible !== frames.at(-1)) frames.push(visible)
+   } while (frames.length < 3 && performance.now() - start < 1600)
+   return frames
+ })()`)
+ async function checkCursor() {
+   const transparent = 'rgba(0, 0, 0, 0)'
+   const carets = await js(`[...document.querySelectorAll('#tty, #tty [contenteditable], #tty textarea')]
+     .map(el => getComputedStyle(el).caretColor)`)
+   assert.ok(carets.length >= 2)
+   assert.notEqual(await js('getComputedStyle(document.querySelector("#count")).caretColor'), transparent)
+   const initial = await cursorFrames()
+   await js('document.querySelector("#count").focus()')
+   const blurred = await cursorFrames()
+   await js('document.querySelector("#tty").focus()')
+   const host = await cursorFrames()
+   await js('document.querySelector("#tty textarea").focus()')
+   const keyboard = await cursorFrames()
+   // Simulate the window losing focus while the textarea stays active.
+   // A real background tab may suspend the frames we need to observe.
+   await js(`Object.defineProperty(document, 'hasFocus', {configurable:true, value:()=>false})
+     window.dispatchEvent(new Event('blur'))`)
+   const inactive = await cursorFrames()
+   await js("delete document.hasFocus; window.dispatchEvent(new Event('focus'))")
+   const resumed = await cursorFrames()
+   console.log('Cursor visibility changes', {carets, initial, blurred, host, keyboard, inactive, resumed})
+   assert.deepEqual(carets, carets.map(() => transparent))
+   assert.deepEqual(blurred, [true])
+   assert.deepEqual(inactive, [true])
+   for (const frames of [initial, host, keyboard, resumed]) assert.equal(frames.length, 3)
+ }
  for (const width of [1360,390,320]) {
    await dom('Emulation.setTouchEmulationEnabled',{enabled:width<600})
    await dom('Emulation.setDeviceMetricsOverride',{width,height:940,deviceScaleFactor:1,mobile:width<600})
@@ -54,6 +100,7 @@ try{
    assert.equal(await js('document.querySelectorAll("#frontmatter").length'),1)
    assert.equal(await js('JSON.parse(document.querySelector("#frontmatter").textContent).schema'),1)
    assert.equal(await guess(),'UTF-8')
+   if (width > 900) await checkCursor()
    await js('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))')
    if (process.env.PREVIEW) fs.writeFileSync(path.join(process.env.PREVIEW,width+'.png'),Buffer.from((await dom('Page.captureScreenshot')).data,'base64'))
    const rows=await js('[...document.querySelectorAll("tbody tr")].map(r=>[r.cells[0].textContent,r.cells[3].textContent])')
@@ -79,6 +126,14 @@ try{
    assert.equal(await js('getComputedStyle(document.querySelector("summary")).cursor'),'pointer')
    console.log('Passed at',width)
  }
+ await dom('Emulation.setTouchEmulationEnabled',{enabled:false})
+ await dom('Emulation.setDeviceMetricsOverride',{width:1360,height:940,deviceScaleFactor:1,mobile:false})
+ await dom('Page.navigate',{url:url+'#samples'})
+ await wait('location.hash === "#samples" && document.querySelector("#state")?.textContent === "Local WASM"')
+ assert.equal(await js('document.querySelector("#tty").contains(document.activeElement)'),false)
+ assert.deepEqual(await cursorFrames(),[true])
+ await dom('Emulation.setTouchEmulationEnabled',{enabled:true})
+ await dom('Emulation.setDeviceMetricsOverride',{width:320,height:940,deviceScaleFactor:1,mobile:true})
  await dom('Page.addScriptToEvaluateOnNewDocument',{source:'window.WebAssembly=undefined'})
  await dom('Page.navigate',{url:url+'?fallback'})
  await wait('location.search === "?fallback" && document.readyState==="complete"')

@@ -3,6 +3,7 @@ async function mountPrompt({ files, select, prompt, reset, presets, tty }) {
   await GhosttyWeb.init()
   const term = new GhosttyWeb.Terminal({
     cols: 28, rows: 5, fontFamily: '"Berkeley Mono",monospace', fontSize: 15,
+    cursorStyle: 'block',
     theme: { background: '#193549', foreground: '#ffffff', yellow: '#ffc600', cursor: '#a5ffde' },
   })
   tty.hidden = false
@@ -17,6 +18,15 @@ async function mountPrompt({ files, select, prompt, reset, presets, tty }) {
   const input = tty.querySelector('textarea')
   input?.setAttribute('aria-label', 'Sample name and optional byte count')
   input?.setAttribute('aria-describedby', 'help')
+  // Ghostty accepts input on both the editable host and its textarea.
+  const syncCursor = () => {
+    term.options.cursorBlink = document.hasFocus() && tty.contains(document.activeElement)
+  }
+  tty.addEventListener('focusin', syncCursor)
+  tty.addEventListener('focusout', syncCursor)
+  window.addEventListener('focus', syncCursor)
+  window.addEventListener('blur', syncCursor)
+  syncCursor()
   let line = ''
   function redraw(message, result = '') {
     line = ''
