@@ -53,6 +53,7 @@ input { width:100%; accent-color:var(--teal); margin:6px 0 0; height:22px }
 output { display:block; font-size:clamp(30px,3.65vw,46px); overflow-wrap:anywhere; color:#a5ffde; margin:12px 0 18px }
 .terminal { border-block:1px solid #47657a; padding:16px 0 8px }
 #tty { position:relative; min-height:104px; overflow:hidden; margin-top:8px }
+#tty, #tty [contenteditable], #tty textarea { caret-color:transparent }
 #tty:focus-within { box-shadow:0 2px #ffc65c }
 #help { font-size:15px }
 #help code { color:#ffcf83 }
