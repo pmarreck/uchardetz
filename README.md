@@ -9,6 +9,8 @@ UTF-8
 
 The last two bytes, `C3 A9`, encode **é**. A single `E9` can spell the same letter in several legacy encodings. Treat the result as a guess. Check the decoded text against a known word before converting a file.
 
+[Try the interactive README](https://pmarreck.github.io/uchardetz/README.html) — compare six sample files and see how the guess changes one byte at a time.
+
 [![Mechatron Prime CI](https://img.shields.io/endpoint?url=https%3A%2F%2Fthelio-nixos.tail66c90.ts.net%2Fbadges%2Fuchardetz.json&style=for-the-badge)](https://thelio-nixos.tail66c90.ts.net/mechatron-prime/)
 
 ## Build and run
