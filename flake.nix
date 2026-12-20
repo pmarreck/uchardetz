@@ -11,13 +11,17 @@
       let
         pkgs = nixpkgs.legacyPackages.${system};
         zig = pkgs.zig_0_16;
+        source = pkgs.lib.fileset.toSource {
+          root = ./.;
+          fileset = pkgs.lib.fileset.unions [ ./build.zig ./build.zig.zon ./src ./test ];
+        };
 
         # Build for a specific Zig target triple.
         # When target is null, build natively (no -Dtarget flag).
         mkUchardet = { target ? null, suffix ? "" }: pkgs.stdenvNoCC.mkDerivation {
           pname = "uchardetz${suffix}";
           version = "0.0.6";
-          src = ./.;
+          src = source;
 
           nativeBuildInputs = [ zig ];
 
@@ -26,8 +30,13 @@
 
           buildPhase = ''
             export XDG_CACHE_HOME=$(mktemp -d)
-            zig build --release=fast --prefix $out \
+            zig build -j$NIX_BUILD_CORES -Dcpu=baseline --release=fast --prefix $out \
               ${if target != null then "-Dtarget=${target}" else ""}
+          '';
+
+          doCheck = target == null;
+          checkPhase = ''
+            zig build test -j$NIX_BUILD_CORES -Dcpu=baseline --release=fast --prefix "$out" --summary all
           '';
 
           installPhase = "true";
